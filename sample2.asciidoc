@@ -1,0 +1,69 @@
+import React, { useState } from 'react';
+
+// モックのデータ
+const mockData = [
+    { id: 1, name: 'Alice', age: 28, email: 'alice@example.com' },
+    { id: 2, name: 'Bob', age: 35, email: 'bob@example.com' },
+    { id: 3, name: 'Charlie', age: 42, email: 'charlie@example.com' }
+];
+
+interface TableRow {
+    id: number;
+    name: string;
+    age: number;
+    email: string;
+}
+
+const DataTable: React.FC = () => {
+    const [tableData, setTableData] = useState<TableRow[]>(mockData);
+
+    // 抽出する列名の配列と列の順番
+    const columnsToDisplay: (keyof TableRow)[] = ['age', 'email','name', 'id'];// 表示順
+    const columnOrder: (keyof TableRow)[] = ['age',  'id','name', ];//表示項目
+
+    // 列の順番を考慮してデータを抽出する関数
+    const extractColumns = (data: TableRow[]): any[] => {
+        return data.map(row => {
+            const extractedRow: any = {};
+            columnOrder.forEach(column => {
+                if (columnsToDisplay.includes(column)) {
+                    extractedRow[column] = row[column];
+                }
+            });
+            return extractedRow;
+        });
+    };
+
+    // テーブルを表示するための関数
+    const generateTable = (data: any[]): JSX.Element => {
+        return (
+            <table>
+                <thead>
+                    <tr>
+                        {columnsToDisplay.map(column => (
+                            <th key={column}>{column.toUpperCase()}</th>
+                        ))}
+                    </tr>
+                </thead>
+                <tbody>
+                    {data.map((row, index) => (
+                        <tr key={index}>
+                            {columnsToDisplay.map(column => (
+                                <td key={column}>{row[column]}</td>
+                            ))}
+                        </tr>
+                    ))}
+                </tbody>
+            </table>
+        );
+    };
+
+    return (
+        <div>
+            {/* テーブルを表示 */}
+            {generateTable(extractColumns(tableData))}
+        </div>
+    );
+};
+
+export default DataTable;
