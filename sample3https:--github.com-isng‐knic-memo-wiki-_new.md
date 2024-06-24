@@ -1,3 +1,19 @@
+import React, { useState, useEffect } from 'react';
+
+// サンプルのデータ（日付と関連するデータを持つ）
+const mockData = [
+    { date: '2024-06-01', value: 10 },
+    { date: '2024-06-01', value: 15 },
+    { date: '2024-06-02', value: 20 },
+    { date: '2024-06-02', value: 25 },
+    { date: '2024-06-03', value: 30 },
+    { date: '2024-06-03', value: 35 },
+];
+
+interface DataItem {
+    date: string;
+    value: number;
+}
 const DataTableByDate: React.FC = () => {
     const [tableData, setTableData] = useState<{ [date: string]: DataItem[] }>({});
 
