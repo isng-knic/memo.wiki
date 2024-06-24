@@ -1,4 +1,4 @@
-`  const [data, setData] = useState([]);
+``  const [data, setData] = useState([]);
 
   useEffect(() => {
     fetchData(); // fetchData関数を実行
@@ -26,4 +26,3 @@
           ))}
   );
 };
-`
