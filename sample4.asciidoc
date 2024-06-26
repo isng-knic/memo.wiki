@@ -1,0 +1,119 @@
++
+type comRow = {
+  comName: string
+  amp: number
+  ps: number
+  bs: number
+}
+
+// モックのデータ
+const mockData = [
+  { id: 1, name: 'Alice', age: 28, com: [{comName:'A社',amp:11,ps:12,bs:13},{comName:'B社',amp:21,ps:22,bs:23},{}] },
+  { id: 2, name: 'Bob', age: 35,  com: [] },
+  { id: 3, name: 'Charlie', age: 42,  com: [{comName:'A社',amp:111,ps:112,bs:113},{},{comName:'C社',amp:331,ps:332,bs:333}] }
+];
+
+// 表示カラム
+const dispItem: (keyof comRow)[] = ['amp','comName']
+
+function App() {
+  const [count, setCount] = useState(0)
+  console.log("item")
+  console.log(item())
+  console.log("company")
+  console.log(company())
+
+// 連想配列
+let user: { [key: string]: string } = {
+  name: "山田太郎",
+  age: "25",
+  job: "エンジニア"
+};
+user["nameadd"] = "aa"
+// 取得
+let userNameBracket = user["name"]; 
+if ('job' in user) {
+  console.log('Taroのスコアは存在します。');
+} else {
+  console.log('Taroのスコアは存在しません。');
+}
+delete user["name"]; 
+
+// 存在する要素のみにする
+let originalArray: string[] = ["a","b","aa","ccc","ab","bb"];
+let valuesToRemove: string[] = ["a", "b", "c"];
+const number: string[] = originalArray.filter(item => valuesToRemove.includes(item));
+console.log(number)
+
+return (
+    <>
+    <Example />
+    <DataTable />
+    </>
+  )
+}
+
+export default App
+function item() {
+  // 項目ヘッダー
+  const topHeader:Array<string> = new Array<string>(...dispItem);
+  console.log(topHeader)
+
+  const detailHeader:Array<string> = mockData[0].com.map((value,index)=> `comp${index+1}`);
+  const lineHeader:Array<string[]> = dispItem.map(()=> structuredClone(detailHeader));
+console.log(lineHeader)
+
+
+  /* 項目毎*/
+  // 会社単位
+  const lineInitial:Array<string|number> = new Array<string|number>(mockData[0].com.length).fill('-');
+  // 表示項目・会社単位
+  const detailInitial:Array<(string|number|undefined)[]> = dispItem.map(()=> structuredClone(lineInitial))
+
+  //全件の値をセット
+  const resultData = new Array()
+  // 取得データ 全件
+  mockData.forEach((detail) => {
+    const lineData = structuredClone(detailInitial);
+// 取得データ>会社 全件
+    detail.com.forEach((cps,cpsIndex) => {
+      // 表示項目全件 全件
+      dispItem.forEach((item,itemIndex) => {
+        if (cps[item] !== undefined) lineData[itemIndex][cpsIndex] = cps[item]
+      })
+    })
+    resultData.push(lineData)
+})
+return resultData
+}
+function company() {
+  // 項目ヘッダー
+  const topHeader:Array<string> = mockData[0].com.map((value,index)=> `comp${index+1}`);
+  console.log(topHeader)
+
+  const detailHeader:Array<string> = new Array<string>(...dispItem);
+  const lineHeader:Array<string[]> = mockData[0].com.map(()=> structuredClone(dispItem));
+console.log(lineHeader)
+
+  /* 会社毎*/
+  // 項目単位
+  const lineInitial:Array<string|number> = new Array<string|number>(dispItem.length).fill('-');
+  // 会社・項目単位
+  const detailInitial:Array<(string|number|undefined)[]> = mockData[0].com.map(()=> structuredClone(lineInitial))
+
+  //全件の値をセット
+  const resultData = new Array()
+  // 取得データ 全件
+  mockData.forEach((detail) => {
+    const lineData = structuredClone(detailInitial);
+// 取得データ>会社 全件
+    detail.com.forEach((cps,cpsIndex) => {
+      // 表示項目全件 全件
+      dispItem.forEach((item,itemIndex) => {
+        if (cps[item] !== undefined) lineData[cpsIndex][itemIndex] = cps[item]
+      })
+    })
+    resultData.push(lineData)
+})
+return resultData
+}+
